@@ -1,0 +1,32 @@
+.PHONY: install docs test lint security synth check
+
+install:
+	python -m pip install -e ".[dev,site,infra]"
+	npm ci
+
+docs:
+	mkdocs build --strict
+	python scripts/check_nav.py
+	python scripts/check_docs.py
+
+test:
+	python -m pytest -q
+
+lint:
+	python -m ruff check scripts tests
+	python -m ruff format --check scripts tests
+
+security:
+	python -m bandit -q -r scripts
+	python -m pip_audit
+	detect-secrets scan --all-files --baseline .secrets.baseline
+	git diff --exit-code -- .secrets.baseline
+
+synth:
+	@if test -f infra/app.py; then \
+		npx cdk synth --app "python infra/app.py" --context aws_region=us-east-1 --context foundation_model=amazon.nova-lite-v1:0; \
+	else \
+		echo "CDK application will be added in the infrastructure feature."; \
+	fi
+
+check: lint test docs security synth
