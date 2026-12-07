@@ -19,7 +19,7 @@ The material follows the official OWASP Top 10 for Agentic Applications for 2026
 ## Choose a route
 
 - **Hands-on learner:** review [prerequisites](get-started/prerequisites.md), then follow the [Workshop expedition route](workshop/index.md).
-- **Builder or reviewer:** start at the [Security Guide route](security-guide/index.md) and use its role-based paths as they are added.
+- **Builder or reviewer:** start at the [Security Guide](security-guide/index.md) and choose the role-based path for your work.
 - **Platform or security team:** read the [architecture](get-started/architecture.md) and [cost and safety rules](get-started/cost-and-safety.md) before enabling any AWS action.
 
 ## Expedition map
@@ -48,4 +48,4 @@ Complete [Cost and safety](get-started/cost-and-safety.md) before a lab. Use a d
 
 ## What exists now
 
-This foundation release provides the strict site shell, setup guidance, source register, and automated documentation checks. The workshop camps and the substantive Security Guide pages will replace the clearly marked route placeholders in later features.
+The integrated site provides a progressive synthetic workshop, secure-by-default AWS CDK reference stack, checked policy and detection examples, and an AWS agentic security guide with role paths and substantive OWASP ASI01–ASI10 reviews.

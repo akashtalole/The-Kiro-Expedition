@@ -35,7 +35,7 @@ cleanup ← validate evidence ← blocked replay
 - The optional CDK template is secure by default. No command creates a vulnerable AWS mode.
 - Stop on any unexpected principal, account, Region, resource, or non-synthetic value.
 
-Read [prerequisites](../get-started/prerequisites.md), [cost and safety](../get-started/cost-and-safety.md), and [setup and cleanup](../get-started/setup-and-cleanup.md) first. The [Security Guide route](../security-guide/index.md) provides provisional risk links until the full guide is completed.
+Read [prerequisites](../get-started/prerequisites.md), [cost and safety](../get-started/cost-and-safety.md), and [setup and cleanup](../get-started/setup-and-cleanup.md) first. Use the integrated [Security Guide](../security-guide/index.md) for role paths, AWS mappings, detection guidance, and substantive OWASP risk reviews.
 
 ## Optional secure AWS architecture
 

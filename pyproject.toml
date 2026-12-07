@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75,<79"]
+requires = ["setuptools>=84.1,<85"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -22,9 +22,11 @@ expedition = "expedition_lab.cli:main"
 dev = [
   "bandit>=1.7,<2",
   "detect-secrets>=1.5,<2",
+  "pip>=26.2,<27",
   "pip-audit>=2.7,<3",
-  "pytest>=8,<9",
+  "pytest>=9.0.3,<10",
   "ruff>=0.8,<1",
+  "setuptools>=84.1,<85",
 ]
 site = [
   "mkdocs-material>=9.5,<10",

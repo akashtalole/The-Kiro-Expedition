@@ -19,7 +19,7 @@ agent role ──model only──> tool role ──specific resource ARN──> 
 
 Use federation or another temporary credential mechanism in an authorized sandbox. Keep secrets in Secrets Manager, scope `GetSecretValue` to named secrets, restrict KMS use, rotate secrets, and never put values in prompts, code, state files, or logs. The sample stack does not create a secret because the exercise needs none.
 
-This camp maps to [ASI03 Identity & Privilege Abuse](../security-guide/index.md#asi03-identity--privilege-abuse) and [ASI10 Rogue Agents](../security-guide/index.md#asi10-rogue-agents).
+This camp maps to [ASI03 Identity & Privilege Abuse](../security-guide/risks/asi03-identity-and-privilege-abuse.md) and [ASI10 Rogue Agents](../security-guide/risks/asi10-rogue-agents.md).
 
 ## Local lifecycle
 

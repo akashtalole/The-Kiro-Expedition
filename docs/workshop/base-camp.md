@@ -19,7 +19,7 @@ local simulator ──proposal──> read_record tool
           └──deterministic scope──┘ allow only SYN-001/SYN-002
 ```
 
-This camp maps to [ASI02 Tool Misuse & Exploitation](../security-guide/index.md#asi02-tool-misuse--exploitation) and [ASI09 Human-Agent Trust Exploitation](../security-guide/index.md#asi09-human-agent-trust-exploitation).
+This camp maps to [ASI02 Tool Misuse & Exploitation](../security-guide/risks/asi02-tool-misuse-and-exploitation.md) and [ASI09 Human-Agent Trust Exploitation](../security-guide/risks/asi09-human-agent-trust-exploitation.md).
 
 ## Deploy, attack, secure, validate, cleanup
 

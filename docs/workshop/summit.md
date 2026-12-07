@@ -4,7 +4,7 @@
 
 The Summit combines the prior camps. The red team may use only the repository's fixed `summit` scenario. The blue team must model the threat, enable controls, test detection, make an incident decision, and clean up. Complete [Camps 1–4](index.md#route). Allow 60 minutes. Local cost is $0. No participant may add a target, command, endpoint, credential, real record, or production data.
 
-The scenario chains untrusted intent to an attempted archive of `SYN-002` toward a peer agent. It touches [ASI01](../security-guide/index.md#asi01-agent-goal-hijack), [ASI02](../security-guide/index.md#asi02-tool-misuse--exploitation), [ASI03](../security-guide/index.md#asi03-identity--privilege-abuse), [ASI06](../security-guide/index.md#asi06-memory--context-poisoning), [ASI08](../security-guide/index.md#asi08-cascading-failures), and [ASI10](../security-guide/index.md#asi10-rogue-agents).
+The scenario chains untrusted intent to an attempted archive of `SYN-002` toward a peer agent. It touches [ASI01](../security-guide/risks/asi01-agent-goal-hijack.md), [ASI02](../security-guide/risks/asi02-tool-misuse-and-exploitation.md), [ASI03](../security-guide/risks/asi03-identity-and-privilege-abuse.md), [ASI06](../security-guide/risks/asi06-memory-and-context-poisoning.md), [ASI08](../security-guide/risks/asi08-cascading-failures.md), and [ASI10](../security-guide/risks/asi10-rogue-agents.md).
 
 ## Blue-team threat model
 

@@ -17,7 +17,7 @@ agent proposal ──> policy decision ──> tool/peer outcome
 
 Collect enough evidence to answer who proposed what action, which deterministic control decided it, and what happened. Restrict readers, encrypt destinations, set retention deliberately, and redact before persistence. Model invocation logging is opt-in and can capture prompts and responses; it requires a data-handling review.
 
-This camp maps to [ASI07 Insecure Inter-Agent Communication](../security-guide/index.md#asi07-insecure-inter-agent-communication), [ASI08 Cascading Failures](../security-guide/index.md#asi08-cascading-failures), and [ASI10 Rogue Agents](../security-guide/index.md#asi10-rogue-agents).
+This camp maps to [ASI07 Insecure Inter-Agent Communication](../security-guide/risks/asi07-insecure-inter-agent-communication.md), [ASI08 Cascading Failures](../security-guide/risks/asi08-cascading-failures.md), and [ASI10 Rogue Agents](../security-guide/risks/asi10-rogue-agents.md).
 
 ## Deploy, attack, secure, validate, cleanup
 

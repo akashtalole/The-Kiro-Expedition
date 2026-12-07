@@ -21,7 +21,7 @@ The checked OpenAPI file limits record IDs and sets `x-requireConfirmation: ENAB
 
 For a production design, AgentCore Gateway can expose governed tools and AgentCore Policy can evaluate Cedar outside the model. Those services are concepts in this camp, not resources deployed by the sample. The checked Cedar example at `examples/agentcore/tool-policy.cedar` is an adaptation starting point and needs validation against the target AgentCore schema.
 
-This camp maps to [ASI02 Tool Misuse & Exploitation](../security-guide/index.md#asi02-tool-misuse--exploitation) and [ASI05 Unexpected Code Execution](../security-guide/index.md#asi05-unexpected-code-execution).
+This camp maps to [ASI02 Tool Misuse & Exploitation](../security-guide/risks/asi02-tool-misuse-and-exploitation.md) and [ASI05 Unexpected Code Execution](../security-guide/risks/asi05-unexpected-code-execution.md).
 
 ## Deploy, attack, secure, validate, cleanup
 

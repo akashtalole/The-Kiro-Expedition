@@ -16,7 +16,7 @@ untrusted document ──retrieval──> model context ──proposal──> me
 
 A Guardrail can assess content and sensitive-information patterns. It cannot authorize a tool, prove a document is trustworthy, or eliminate prompt injection. The application must preserve source, classification, tenant/session, retrieval time, and validation status with every memory item. Tool responses receive the same treatment as retrieved documents.
 
-This camp maps to [ASI01 Agent Goal Hijack](../security-guide/index.md#asi01-agent-goal-hijack), [ASI06 Memory & Context Poisoning](../security-guide/index.md#asi06-memory--context-poisoning), and [ASI09 Human-Agent Trust Exploitation](../security-guide/index.md#asi09-human-agent-trust-exploitation).
+This camp maps to [ASI01 Agent Goal Hijack](../security-guide/risks/asi01-agent-goal-hijack.md), [ASI06 Memory & Context Poisoning](../security-guide/risks/asi06-memory-and-context-poisoning.md), and [ASI09 Human-Agent Trust Exploitation](../security-guide/risks/asi09-human-agent-trust-exploitation.md).
 
 ## Deploy, attack, secure, validate, cleanup
 

@@ -1,49 +1,31 @@
-# AWS agentic security guide route
+# AWS agentic security guide
 
-The Security Guide is a clearly separated section of this integrated site. A later feature will add role paths, baseline and adoption guidance, AWS control mappings, detection and response material, review checklists, and substantive pages for every official OWASP Top 10 for Agentic Applications for 2026 risk.
+This guide turns the OWASP Top 10 for Agentic Applications for 2026 into AWS design, build, detection, and response decisions. It is part of the same site and repository as the [Kiro Expedition workshop](../workshop/index.md). The workshop is a synthetic learning environment; the guide is an adoption aid, not a certification or complete production architecture.
 
-The workshop links here provisionally so every camp has a valid route while the full risk pages are prepared. Controls discussed in guidance are not necessarily implemented by the sample. The final mappings distinguish sample controls, optional AWS services, and organizational responsibilities. Guardrails do not authorize tools or eliminate prompt injection.
+## Choose a reading path
 
-## Provisional workshop risk routes
+- [Builder](roles/builder.md): application boundaries, schemas, authorization, memory, and tests.
+- [Platform engineer](roles/platform-engineer.md): identity, isolation, service controls, telemetry, and safe defaults.
+- [Security and incident responder](roles/security-responder.md): threat models, detections, containment, and evidence.
+- [Risk and governance leader](roles/risk-leader.md): ownership, assurance, exceptions, and residual risk.
 
-### ASI01 Agent Goal Hijack {#asi01-agent-goal-hijack}
+All teams should agree on the [minimum baseline](baseline.md), select an [adoption stage](adoption.md), and review the [reference architecture](reference-architecture.md). Use the [AWS control matrix](aws-control-matrix.md), [detection and response cookbook](detection-and-response.md), and [review checklists](review-checklists.md) as working aids. The [workshop crosswalk](workshop-crosswalk.md) connects each risk to a safe exercise.
 
-Practice the input, goal, and external authorization boundaries in [Camp 3](../workshop/camp-3-prompt-and-data.md) and the [Summit](../workshop/summit.md).
+## OWASP Top 10 for Agentic Applications for 2026
 
-### ASI02 Tool Misuse & Exploitation {#asi02-tool-misuse--exploitation}
+1. [ASI01 Agent Goal Hijack](risks/asi01-agent-goal-hijack.md)
+2. [ASI02 Tool Misuse & Exploitation](risks/asi02-tool-misuse-and-exploitation.md)
+3. [ASI03 Identity & Privilege Abuse](risks/asi03-identity-and-privilege-abuse.md)
+4. [ASI04 Agentic Supply Chain Vulnerabilities](risks/asi04-agentic-supply-chain-vulnerabilities.md)
+5. [ASI05 Unexpected Code Execution](risks/asi05-unexpected-code-execution.md)
+6. [ASI06 Memory & Context Poisoning](risks/asi06-memory-and-context-poisoning.md)
+7. [ASI07 Insecure Inter-Agent Communication](risks/asi07-insecure-inter-agent-communication.md)
+8. [ASI08 Cascading Failures](risks/asi08-cascading-failures.md)
+9. [ASI09 Human-Agent Trust Exploitation](risks/asi09-human-agent-trust-exploitation.md)
+10. [ASI10 Rogue Agents](risks/asi10-rogue-agents.md)
 
-Practice scoped tools and confirmation in [Base Camp](../workshop/base-camp.md), [Camp 2](../workshop/camp-2-tools-and-gateways.md), and the [Summit](../workshop/summit.md).
+## Control model
 
-### ASI03 Identity & Privilege Abuse {#asi03-identity--privilege-abuse}
+Treat model output as an untrusted proposal. Deterministic code or policy must authenticate the principal, validate arguments, authorize the specific tool and resource, require confirmation where consequences warrant it, and record the decision. Bedrock Guardrails can filter content and sensitive information, but they do not authorize tools and cannot eliminate prompt injection. Optional AWS services still require configuration, validation, ownership, and monitoring.
 
-Practice identity separation and least privilege in [Camp 1](../workshop/camp-1-identity-and-secrets.md) and the [Summit](../workshop/summit.md).
-
-### ASI04 Agentic Supply Chain Vulnerabilities {#asi04-agentic-supply-chain-vulnerabilities}
-
-The complete guide will cover model, prompt, tool, package, and deployment provenance. The workshop's locked dependencies and checked schemas provide supporting examples.
-
-### ASI05 Unexpected Code Execution {#asi05-unexpected-code-execution}
-
-Practice fixed schemas and a handler that never executes model-generated code in [Camp 2](../workshop/camp-2-tools-and-gateways.md).
-
-### ASI06 Memory & Context Poisoning {#asi06-memory--context-poisoning}
-
-Practice provenance and session boundaries in [Camp 3](../workshop/camp-3-prompt-and-data.md) and the [Summit](../workshop/summit.md).
-
-### ASI07 Insecure Inter-Agent Communication {#asi07-insecure-inter-agent-communication}
-
-Practice authenticated, confirmed peer messaging and correlation in [Camp 4](../workshop/camp-4-observability-and-response.md).
-
-### ASI08 Cascading Failures {#asi08-cascading-failures}
-
-Practice budgets, emergency stop, detection, and containment in [Camp 4](../workshop/camp-4-observability-and-response.md) and the [Summit](../workshop/summit.md).
-
-### ASI09 Human-Agent Trust Exploitation {#asi09-human-agent-trust-exploitation}
-
-Practice treating apparent confidence as untrusted in [Base Camp](../workshop/base-camp.md) and [Camp 3](../workshop/camp-3-prompt-and-data.md).
-
-### ASI10 Rogue Agents {#asi10-rogue-agents}
-
-Practice scoped identity, anomaly evidence, and containment in [Camp 1](../workshop/camp-1-identity-and-secrets.md), [Camp 4](../workshop/camp-4-observability-and-response.md), and the [Summit](../workshop/summit.md).
-
-Consult the [primary source register](../reference/sources.md) for the taxonomy and AWS guidance.
+Start with the [baseline](baseline.md), then practice its boundaries in [Base Camp](../workshop/base-camp.md).
