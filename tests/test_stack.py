@@ -64,6 +64,68 @@ def test_logs_are_bounded_and_roles_are_least_privilege() -> None:
     assert "AdministratorAccess" not in json.dumps(document)
 
 
+def test_tool_invocation_is_bound_to_server_owned_agent_context() -> None:
+    template = _template()
+    template.has_resource_properties(
+        "AWS::Lambda::Function",
+        {
+            "Environment": {
+                "Variables": Match.object_like({"TRUSTED_AGENT_NAME": "kiro-expedition-agent"})
+            }
+        },
+    )
+    template.has_resource_properties(
+        "AWS::Lambda::Permission",
+        {
+            "Action": "lambda:InvokeFunction",
+            "Principal": "bedrock.amazonaws.com",
+            "SourceAccount": {"Ref": "AWS::AccountId"},
+            "SourceArn": Match.object_like({"Fn::Join": Match.any_value()}),
+        },
+    )
+
+
+def test_agent_role_trust_is_scoped_to_account_agents() -> None:
+    template = _template()
+    template.has_resource_properties(
+        "AWS::IAM::Role",
+        {
+            "AssumeRolePolicyDocument": {
+                "Statement": Match.array_with(
+                    [
+                        Match.object_like(
+                            {
+                                "Principal": {"Service": "bedrock.amazonaws.com"},
+                                "Condition": {
+                                    "StringEquals": {
+                                        "aws:SourceAccount": {"Ref": "AWS::AccountId"}
+                                    },
+                                    "ArnLike": {
+                                        "AWS:SourceArn": {
+                                            "Fn::Join": [
+                                                "",
+                                                [
+                                                    "arn:",
+                                                    {"Ref": "AWS::Partition"},
+                                                    ":bedrock:",
+                                                    {"Ref": "AWS::Region"},
+                                                    ":",
+                                                    {"Ref": "AWS::AccountId"},
+                                                    ":agent/*",
+                                                ],
+                                            ]
+                                        }
+                                    },
+                                },
+                            }
+                        )
+                    ]
+                )
+            }
+        },
+    )
+
+
 def test_agent_uses_guardrail_and_confirmed_action_schema() -> None:
     template = _template()
     template.has_resource_properties(

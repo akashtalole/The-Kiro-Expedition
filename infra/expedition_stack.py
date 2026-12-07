@@ -74,6 +74,7 @@ class ExpeditionStack(Stack):
             environment={
                 "SYNTHETIC_ONLY": "true",
                 "STATE_TABLE": state_table.table_name,
+                "TRUSTED_AGENT_NAME": "kiro-expedition-agent",
             },
         )
         tool_logs = logs.LogGroup(
@@ -130,10 +131,21 @@ class ExpeditionStack(Stack):
             description="Immutable workshop guardrail version",
         )
 
+        agent_arn_pattern = Stack.of(self).format_arn(
+            service="bedrock",
+            resource="agent",
+            resource_name="*",
+        )
         agent_role = iam.Role(
             self,
             "AgentRole",
-            assumed_by=iam.ServicePrincipal("bedrock.amazonaws.com"),
+            assumed_by=iam.ServicePrincipal(
+                "bedrock.amazonaws.com",
+                conditions={
+                    "StringEquals": {"aws:SourceAccount": Aws.ACCOUNT_ID},
+                    "ArnLike": {"AWS:SourceArn": agent_arn_pattern},
+                },
+            ),
             description="Least-privilege Bedrock agent model invocation role",
         )
         model_arn = Stack.of(self).format_arn(

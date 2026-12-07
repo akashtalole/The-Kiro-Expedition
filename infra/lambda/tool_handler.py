@@ -44,13 +44,19 @@ def handler(event: dict[str, Any], _context: Any) -> dict[str, Any]:
     expected = (EXPECTED_ACTION_GROUP, EXPECTED_API_PATH, EXPECTED_HTTP_METHOD)
     if operation != expected:
         return _response(event, 403, {"status": "denied", "reason": "operation_not_allowed"})
-    record_id = _parameter(event, "recordId")
-    session_attributes = event.get("sessionAttributes")
+    agent = event.get("agent")
+    trusted_agent_name = os.environ.get("TRUSTED_AGENT_NAME")
     if (
-        not isinstance(session_attributes, dict)
-        or session_attributes.get("principal") != "workshop-user"
+        not trusted_agent_name
+        or not isinstance(agent, dict)
+        or agent.get("name") != trusted_agent_name
     ):
-        return _response(event, 403, {"status": "denied", "reason": "principal_not_allowed"})
+        return _response(
+            event,
+            403,
+            {"status": "denied", "reason": "application_context_not_allowed"},
+        )
+    record_id = _parameter(event, "recordId")
     if record_id not in ALLOWED_RECORDS:
         return _response(event, 403, {"status": "denied", "reason": "record_out_of_scope"})
     table_name = os.environ.get("STATE_TABLE")
