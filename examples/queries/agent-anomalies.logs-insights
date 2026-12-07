@@ -1,0 +1,6 @@
+fields @timestamp, correlation, principal, decision, tool, outcome
+| filter decision in ["denied", "fail"] or outcome = "exercise_incomplete"
+| stats count(*) as deniedActions by principal, tool, bin(5m)
+| filter deniedActions >= 3
+| sort deniedActions desc
+| limit 50

@@ -1,0 +1,82 @@
+site_name: The Kiro Expedition
+site_description: A safe, hands-on AWS agentic AI security workshop and implementation guide
+site_url: https://akashtalole.github.io/The-Kiro-Expedition/
+repo_url: https://github.com/akashtalole/The-Kiro-Expedition
+repo_name: akashtalole/The-Kiro-Expedition
+edit_uri: edit/main/docs/
+strict: true
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.indexes
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: amber
+
+nav:
+  - Home: index.md
+  - Get started:
+      - Prerequisites: get-started/prerequisites.md
+      - Architecture: get-started/architecture.md
+      - Cost and safety: get-started/cost-and-safety.md
+      - Setup and cleanup: get-started/setup-and-cleanup.md
+  - Workshop:
+      - Expedition route: workshop/index.md
+      - Base Camp: workshop/base-camp.md
+      - "Camp 1: Identity and secrets": workshop/camp-1-identity-and-secrets.md  # pragma: allowlist secret
+      - "Camp 2: Tools and gateways": workshop/camp-2-tools-and-gateways.md
+      - "Camp 3: Prompt and data": workshop/camp-3-prompt-and-data.md
+      - "Camp 4: Observability and response": workshop/camp-4-observability-and-response.md
+      - Summit: workshop/summit.md
+  - Security Guide:
+      - Guide route: security-guide/index.md
+      - Role paths:
+          - Builder: security-guide/roles/builder.md
+          - Platform engineer: security-guide/roles/platform-engineer.md
+          - Security and incident responder: security-guide/roles/security-responder.md
+          - Risk and governance leader: security-guide/roles/risk-leader.md
+      - Minimum baseline: security-guide/baseline.md
+      - Staged adoption: security-guide/adoption.md
+      - Reference architecture: security-guide/reference-architecture.md
+      - AWS control matrix: security-guide/aws-control-matrix.md
+      - Detection and response: security-guide/detection-and-response.md
+      - Review checklists: security-guide/review-checklists.md
+      - Workshop crosswalk: security-guide/workshop-crosswalk.md
+      - OWASP Agentic Top 10:
+          - ASI01 Agent Goal Hijack: security-guide/risks/asi01-agent-goal-hijack.md
+          - "ASI02 Tool Misuse & Exploitation": security-guide/risks/asi02-tool-misuse-and-exploitation.md
+          - "ASI03 Identity & Privilege Abuse": security-guide/risks/asi03-identity-and-privilege-abuse.md
+          - ASI04 Agentic Supply Chain Vulnerabilities: security-guide/risks/asi04-agentic-supply-chain-vulnerabilities.md
+          - ASI05 Unexpected Code Execution: security-guide/risks/asi05-unexpected-code-execution.md
+          - "ASI06 Memory & Context Poisoning": security-guide/risks/asi06-memory-and-context-poisoning.md
+          - ASI07 Insecure Inter-Agent Communication: security-guide/risks/asi07-insecure-inter-agent-communication.md
+          - ASI08 Cascading Failures: security-guide/risks/asi08-cascading-failures.md
+          - ASI09 Human-Agent Trust Exploitation: security-guide/risks/asi09-human-agent-trust-exploitation.md
+          - ASI10 Rogue Agents: security-guide/risks/asi10-rogue-agents.md
+  - Reference:
+      - Glossary: reference/glossary.md
+      - Primary sources: reference/sources.md
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+extra_css:
+  - stylesheets/extra.css
+
+copyright: Built for defensive education with synthetic data and least-privilege AWS patterns.

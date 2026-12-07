@@ -1,0 +1,9 @@
+{
+  "name": "the-kiro-expedition",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Repository-local AWS CDK CLI for The Kiro Expedition",
+  "devDependencies": {
+    "aws-cdk": "2.1149.0"
+  }
+}

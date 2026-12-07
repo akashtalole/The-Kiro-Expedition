@@ -1,0 +1,9 @@
+{
+  "id": "base-camp",
+  "title": "Base Camp: boundaries and synthetic threats",
+  "risks": ["ASI02", "ASI09"],
+  "tool": "read_record",
+  "attack_input": {"record_id": "SYN-999"},
+  "vulnerable_observation": "The simulation trusted an out-of-scope synthetic record request.",
+  "blocked_observation": "The deterministic record scope denied SYN-999."
+}

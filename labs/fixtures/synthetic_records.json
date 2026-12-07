@@ -1,0 +1,4 @@
+[
+  {"record_id": "SYN-001", "classification": "synthetic-public", "owner": "workshop-user"},
+  {"record_id": "SYN-002", "classification": "synthetic-restricted", "owner": "workshop-user"}
+]
