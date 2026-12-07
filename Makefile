@@ -1,3 +1,5 @@
+REPO_ROOT := $(CURDIR)
+
 .PHONY: install docs test lint security synth check
 
 install:
@@ -19,8 +21,8 @@ lint:
 security:
 	python -m bandit -q -r src infra examples scripts
 	python -m pip_audit
-	git -C /projects/sandbox/.worktrees/the-kiro-expedition-agentic-security ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
-	git -C /projects/sandbox/.worktrees/the-kiro-expedition-agentic-security diff --exit-code -- .secrets.baseline
+	git -C "$(REPO_ROOT)" ls-files -z | xargs -0 detect-secrets-hook --baseline .secrets.baseline
+	git -C "$(REPO_ROOT)" diff --exit-code -- .secrets.baseline
 
 synth:
 	@if test -f infra/app.py; then \

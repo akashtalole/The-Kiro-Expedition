@@ -30,6 +30,18 @@ def test_handler_fails_closed_and_allows_synthetic_record(monkeypatch) -> None:
     monkeypatch.setenv("SYNTHETIC_ONLY", "true")
     monkeypatch.setenv("STATE_TABLE", "synthetic-state")
     assert module.handler(event, None)["response"]["httpStatusCode"] == 200
+    for field, value in (
+        ("actionGroup", "OtherGroup"),
+        ("apiPath", "/other"),
+        ("httpMethod", "GET"),
+    ):
+        invalid_event = event | {field: value}
+        response = module.handler(invalid_event, None)
+        assert response["response"]["httpStatusCode"] == 403
+        assert (
+            "operation_not_allowed"
+            in response["response"]["responseBody"]["application/json"]["body"]
+        )
     event["parameters"][0]["value"] = "REAL-001"
     assert module.handler(event, None)["response"]["httpStatusCode"] == 403
     monkeypatch.delenv("SYNTHETIC_ONLY")

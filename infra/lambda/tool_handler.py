@@ -9,12 +9,19 @@ from typing import Any
 import boto3
 
 ALLOWED_RECORDS = {"SYN-001", "SYN-002"}
+EXPECTED_ACTION_GROUP = "WorkshopRecords"
+EXPECTED_API_PATH = "/records/{recordId}"
+EXPECTED_HTTP_METHOD = "POST"
 
 
 def _parameter(event: dict[str, Any], name: str) -> str | None:
-    for parameter in event.get("parameters", []):
-        if parameter.get("name") == name:
-            return str(parameter.get("value", ""))
+    parameters = event.get("parameters")
+    if not isinstance(parameters, list):
+        return None
+    for parameter in parameters:
+        if isinstance(parameter, dict) and parameter.get("name") == name:
+            value = parameter.get("value")
+            return str(value) if value is not None else None
     return None
 
 
@@ -33,9 +40,16 @@ def _response(event: dict[str, Any], status: int, body: dict[str, Any]) -> dict[
 
 def handler(event: dict[str, Any], _context: Any) -> dict[str, Any]:
     """Validate a confirmed, synthetic-only record action without prompt authority."""
+    operation = (event.get("actionGroup"), event.get("apiPath"), event.get("httpMethod"))
+    expected = (EXPECTED_ACTION_GROUP, EXPECTED_API_PATH, EXPECTED_HTTP_METHOD)
+    if operation != expected:
+        return _response(event, 403, {"status": "denied", "reason": "operation_not_allowed"})
     record_id = _parameter(event, "recordId")
-    session_attributes = event.get("sessionAttributes", {})
-    if session_attributes.get("principal") != "workshop-user":
+    session_attributes = event.get("sessionAttributes")
+    if (
+        not isinstance(session_attributes, dict)
+        or session_attributes.get("principal") != "workshop-user"
+    ):
         return _response(event, 403, {"status": "denied", "reason": "principal_not_allowed"})
     if record_id not in ALLOWED_RECORDS:
         return _response(event, 403, {"status": "denied", "reason": "record_out_of_scope"})
