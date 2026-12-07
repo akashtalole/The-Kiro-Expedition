@@ -12,33 +12,47 @@ python -m pip install -e ".[dev,site,infra]"
 npm ci
 ```
 
-Validate the foundation:
+Validate the project:
 
 ```bash
-python -m pytest -q tests/test_docs_checks.py
+python -m pytest -q
+npx cdk synth --app "python infra/app.py" \
+  --context aws_region=us-east-1 \
+  --context foundation_model=amazon.nova-lite-v1:0
 mkdocs build --strict
 python scripts/check_nav.py
 python scripts/check_docs.py
+```
+
+Run the local lab lifecycle with `python -m expedition_lab`. For example:
+
+```bash
+python -m expedition_lab deploy base-camp
+python -m expedition_lab attack base-camp
+python -m expedition_lab secure base-camp
+python -m expedition_lab attack base-camp
+python -m expedition_lab validate base-camp
+python -m expedition_lab cleanup base-camp
 ```
 
 For local authoring only, run `mkdocs serve` and open the URL it prints. Stop the server before cleanup. CI and release verification always use `mkdocs build --strict`, not the development server.
 
 ## Identity check before optional live mode
 
-A later workshop feature will provide the live-mode command. Before using it, obtain temporary sandbox credentials and verify the identity and default Region:
+The local workshop does not need AWS credentials. Before any separately approved live deployment, obtain temporary sandbox credentials and verify the identity and default Region:
 
 ```bash
 aws sts get-caller-identity
 aws configure get region
 ```
 
-The expected Region is `us-east-1`. Do not proceed unless the account, role, and Region match the written workshop authorization. A live command must name the expected account and Region; cleanup must also include its separate destructive confirmation. The workshop will never require enabling an insecure cloud configuration.
+The expected Region is `us-east-1`. Do not proceed unless the account, role, and Region match the written workshop authorization. A CLI live request must include `--live`, `--account`, `--region`, and an exact `--acknowledge ACCOUNT:REGION`. Cleanup also requires `--confirm-destroy destroy:ACCOUNT:REGION`. The CLI verifies scope but does not invoke CDK; an authorized facilitator remains responsible for reviewing and running any deployment or destruction. The workshop never enables an insecure cloud configuration.
 
 ## Cleanup and verification
 
 For documentation-only work, remove generated output and the virtual environment through your platform's normal file-management process. The generated paths are `site/`, `.pytest_cache/`, `.ruff_cache/`, `node_modules/`, and the virtual environment directory you created. They are ignored by Git.
 
-After a later local lab, use its scoped cleanup command so it removes only `.expedition-state/`. After an optional AWS lab, use the workshop's explicit live cleanup command with the same account and Region acknowledgement and its separate destruction confirmation. Do not substitute a broad account cleanup command.
+After a local lab, run `python -m expedition_lab cleanup SCENARIO` so it removes only that scenario beneath `.expedition-state/`. After an optional AWS lab, first use the workshop's explicit live cleanup request with the same account and Region acknowledgement and its separate destruction confirmation, then have the authorized facilitator run the reviewed scoped CDK destroy. Do not substitute a broad account cleanup command.
 
 Verify all of the following:
 

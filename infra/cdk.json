@@ -1,0 +1,7 @@
+{
+  "app": "python app.py",
+  "context": {
+    "aws_region": "us-east-1",
+    "foundation_model": "amazon.nova-lite-v1:0"
+  }
+}

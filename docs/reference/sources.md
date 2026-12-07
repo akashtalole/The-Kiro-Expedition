@@ -12,13 +12,19 @@ The expedition uses primary standards and vendor documentation for claims about 
 - [AWS Well-Architected Agentic AI Lens: Security](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/security.html)
 - [AWS Prescriptive Guidance: Agentic AI security best practices](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-security/best-practices.html)
 - [Amazon Bedrock Agents user confirmation](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html)
+- [Amazon Bedrock Agents return control](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html)
 - [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)
 - [Amazon Bedrock model invocation logging](https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html)
+- [Amazon Bedrock agent trace events](https://docs.aws.amazon.com/bedrock/latest/userguide/trace-events.html)
 - [Amazon Bedrock supported models and Regions](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html)
 - [Amazon Bedrock AgentCore IAM guidance](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-iam.html)
 - [Amazon Bedrock AgentCore Policy concepts](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html)
+- [Amazon Bedrock AgentCore observability](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html)
 - [AWS Secrets Manager best practices](https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html)
 - [IAM Access Analyzer policy validation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html)
+- [Amazon CloudWatch Logs Insights query syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html)
+- [AWS CloudTrail Lake SQL queries](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-queries.html)
+- [Amazon GuardDuty AI Protection](https://docs.aws.amazon.com/guardduty/latest/ug/ai-protection.html)
 
 ## Operations and delivery
 

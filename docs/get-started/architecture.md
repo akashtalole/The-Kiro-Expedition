@@ -34,9 +34,9 @@ Untrusted inputs                         Controlled AWS boundary
 5. **Data and memory boundary:** synthetic data is classified, scoped, encrypted, and separated by session. Durable memory records provenance.
 6. **Observability boundary:** logs contain decisions and correlation identifiers but redact secrets and sensitive payloads.
 
-## Planned AWS components
+## AWS components
 
-Later infrastructure features add an environment-agnostic Python CDK stack with Amazon Bedrock Agents and Guardrails, a scoped Lambda action, encrypted Amazon S3 and DynamoDB storage, bounded CloudWatch logs, and explicit IAM roles. Optional production guidance may discuss Amazon Bedrock AgentCore and GuardDuty AI Protection. Those optional services are not presented as controls already implemented by the sample.
+The environment-agnostic Python CDK stack includes an Amazon Bedrock Agent and Guardrail, a scoped Lambda action, encrypted private S3 and DynamoDB storage, a bounded CloudWatch log group, and explicit IAM roles. The action schema requires confirmation for its consequential synthetic archive operation. Optional production guidance discusses Amazon Bedrock AgentCore and GuardDuty AI Protection; the sample does not deploy those services.
 
 Guardrails can filter or assess content, but they do not authorize tools or eliminate prompt injection. IAM constrains AWS API access, but application policy must still decide whether a requested business action is appropriate.
 

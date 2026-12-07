@@ -15,6 +15,9 @@ dependencies = [
   "PyYAML>=6,<7",
 ]
 
+[project.scripts]
+expedition = "expedition_lab.cli:main"
+
 [project.optional-dependencies]
 dev = [
   "bandit>=1.7,<2",
@@ -32,7 +35,10 @@ infra = [
 ]
 
 [tool.setuptools]
-packages = []
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

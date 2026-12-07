@@ -28,6 +28,12 @@ nav:
       - Setup and cleanup: get-started/setup-and-cleanup.md
   - Workshop:
       - Expedition route: workshop/index.md
+      - Base Camp: workshop/base-camp.md
+      - "Camp 1: Identity and secrets": workshop/camp-1-identity-and-secrets.md
+      - "Camp 2: Tools and gateways": workshop/camp-2-tools-and-gateways.md
+      - "Camp 3: Prompt and data": workshop/camp-3-prompt-and-data.md
+      - "Camp 4: Observability and response": workshop/camp-4-observability-and-response.md
+      - Summit: workshop/summit.md
   - Security Guide:
       - Guide route: security-guide/index.md
   - Reference:

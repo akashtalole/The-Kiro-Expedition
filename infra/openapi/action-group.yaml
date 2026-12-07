@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: Kiro Expedition synthetic record actions
+  version: 1.0.0
+paths:
+  /records/{recordId}:
+    post:
+      operationId: archiveSyntheticRecord
+      description: Archive one allow-listed synthetic workshop record.
+      x-requireConfirmation: ENABLED
+      parameters:
+        - name: recordId
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [SYN-001, SYN-002]
+      responses:
+        "200":
+          description: The synthetic action was authorized.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  status:
+                    type: string

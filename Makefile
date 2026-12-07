@@ -13,11 +13,11 @@ test:
 	python -m pytest -q
 
 lint:
-	python -m ruff check scripts tests
-	python -m ruff format --check scripts tests
+	python -m ruff check src labs infra examples scripts tests
+	python -m ruff format --check src labs infra examples scripts tests
 
 security:
-	python -m bandit -q -r scripts
+	python -m bandit -q -r src infra examples scripts
 	python -m pip_audit
 	detect-secrets scan --all-files --baseline .secrets.baseline
 	git diff --exit-code -- .secrets.baseline

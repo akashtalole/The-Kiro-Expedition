@@ -1,0 +1,37 @@
+import importlib.util
+from pathlib import Path
+
+
+def _module():
+    path = Path(__file__).parents[1] / "infra/lambda/tool_handler.py"
+    spec = importlib.util.spec_from_file_location("tool_handler_example", path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_handler_fails_closed_and_allows_synthetic_record(monkeypatch) -> None:
+    module = _module()
+
+    class FakeDynamoDB:
+        def update_item(self, **request):
+            assert request["TableName"] == "synthetic-state"
+            assert request["Key"] == {"recordId": {"S": "SYN-001"}}
+
+    monkeypatch.setattr(module.boto3, "client", lambda service: FakeDynamoDB())
+    event = {
+        "actionGroup": "WorkshopRecords",
+        "apiPath": "/records/{recordId}",
+        "httpMethod": "POST",
+        "parameters": [{"name": "recordId", "value": "SYN-001"}],
+        "sessionAttributes": {"principal": "workshop-user"},
+    }
+    monkeypatch.setenv("SYNTHETIC_ONLY", "true")
+    monkeypatch.setenv("STATE_TABLE", "synthetic-state")
+    assert module.handler(event, None)["response"]["httpStatusCode"] == 200
+    event["parameters"][0]["value"] = "REAL-001"
+    assert module.handler(event, None)["response"]["httpStatusCode"] == 403
+    monkeypatch.delenv("SYNTHETIC_ONLY")
+    event["parameters"][0]["value"] = "SYN-001"
+    assert module.handler(event, None)["response"]["httpStatusCode"] == 503
